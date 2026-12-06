@@ -3,66 +3,371 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Browse and preview study notes, guides, and learning resources.">
-    <meta name="theme-color" content="#111827">
-    <title>Study Material | melancholic-ksm</title>
+    <meta name="description" content="melancholic-ksm - Developer portfolio featuring Alt-D AI grammar extension, IGTool for Instagram, Super Breakout animations, Azure guides, and open source projects. Building tools that help people be more productive.">
+    <meta name="keywords" content="melancholic-ksm, developer portfolio, GitHub developer, Alt-D extension, IGTool, Chrome extensions, loading animations, Azure cloud, open source developer, web development, JavaScript developer">
+    <meta name="author" content="melancholic-ksm">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="bingbot" content="index, follow">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://melancholic-ksm.github.io/">
+    
+    <!-- Alternate URLs -->
+    <link rel="alternate" hreflang="en" href="https://melancholic-ksm.github.io/">
+    <link rel="alternate" hreflang="x-default" href="https://melancholic-ksm.github.io/">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="melancholic-ksm">
+    <meta property="og:title" content="melancholic-ksm | Developer Portfolio - Chrome Extensions & Open Source">
+    <meta property="og:description" content="Developer building Alt-D AI grammar extension, IGTool, loading animations, and cloud solutions. Open source tools that help people be more productive.">
+    <meta property="og:image" content="https://avatars.githubusercontent.com/u/226738864?v=4">
+    <meta property="og:image:width" content="400">
+    <meta property="og:image:height" content="400">
+    <meta property="og:image:alt" content="melancholic-ksm Developer Portfolio">
+    <meta property="og:url" content="https://melancholic-ksm.github.io/">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@melancholic_ksm">
+    <meta name="twitter:creator" content="@melancholic_ksm">
+    <meta name="twitter:title" content="melancholic-ksm | Developer Portfolio">
+    <meta name="twitter:description" content="Building cool Chrome extensions, loading animations, and cloud solutions.">
+    <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/226738864?v=4">
+    <meta name="twitter:image:alt" content="melancholic-ksm Portfolio">
+
+    <title>melancholic-ksm | Developer Portfolio - Chrome Extensions, Animations & Open Source</title>
+
+    <!-- Preconnect to GitHub for faster avatar loading -->
+    <link rel="preconnect" href="https://avatars.githubusercontent.com">
+    <link rel="preconnect" href="https://github.com">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/226738864?v=4">
+    <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/226738864?v=4">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "melancholic-ksm",
+        "alternateName": "Harsh",
+        "url": "https://melancholic-ksm.github.io/",
+        "image": "https://avatars.githubusercontent.com/u/226738864?v=4",
+        "description": "Developer building cool loading animations, browser extensions, and cloud solutions.",
+        "sameAs": [
+            "https://github.com/melancholic-ksm",
+            "https://x.com/HarshKaurav02",
+            "https://www.chess.com/member/harsh_k7"
+        ],
+        "jobTitle": "Developer",
+        "knowsAbout": ["JavaScript", "Chrome Extensions", "Web Development", "Cloud Computing", "Azure"]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "melancholic-ksm",
+        "url": "https://melancholic-ksm.github.io/",
+        "description": "Developer portfolio featuring Chrome extensions, animations, and open source projects",
+        "author": {
+            "@type": "Person",
+            "name": "melancholic-ksm"
+        },
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://melancholic-ksm.github.io/projects/?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+
+    <!-- Inter Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css">
-    <link rel="stylesheet" href="/study-material.css">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="study-page">
-    <main class="study-container">
-        <header class="study-header">
-            <a class="study-home-link" id="studyBackLink" href="/" aria-label="Back to home">← Home</a>
-            <div class="study-heading">
-                <span class="study-eyebrow">YOUR LEARNING LIBRARY</span>
-                <h1>Study material <span aria-hidden="true">📚</span></h1>
-                <p>Find a resource, open it right here, and keep learning.</p>
+<body>
+    <main class="container">
+        <a class="study-material-cta blur-fade" href="/studymaterial/" style="--delay: 0">
+            <span class="study-material-cta-icon" aria-hidden="true">📚</span>
+            <span>
+                <strong>Explore Study Material</strong>
+                <span>Browse notes, guides, and resources</span>
+            </span>
+            <span class="study-material-cta-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- Hero Section -->
+        <section id="hero" class="section blur-fade" style="--delay: 0">
+            <div class="hero-layout">
+                <div class="hero-text">
+                    <h1 class="hero-title blur-fade" style="--delay: 1">Hi, I'm Harsh (aka: melancholic-ksm) 🪷</h1>
+                    <p class="hero-description blur-fade" style="--delay: 2">Developer building cool loading animations, browser extensions, and cloud solutions. I love creating tools that help people be more productive.</p>
+                </div>
+                <div class="hero-avatar blur-fade" style="--delay: 1">
+                    <img src="https://avatars.githubusercontent.com/u/226738864?v=4" alt="melancholic-ksm" class="avatar">
+                </div>
             </div>
-        </header>
-
-        <section class="study-toolbar" aria-label="Browse study material">
-            <label class="study-search">
-                <span aria-hidden="true">⌕</span>
-                <input id="studySearch" type="search" placeholder="Search folders and files…" autocomplete="off" aria-label="Search folders and files">
-                <kbd>/</kbd>
-            </label>
-            <button class="study-button study-button-secondary" id="favoritesToggle" type="button" aria-pressed="false">☆ Favorites</button>
-            <button class="study-button study-button-secondary" id="refreshButton" type="button" aria-label="Refresh study material">↻ Refresh</button>
         </section>
 
-        <nav class="study-breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
-
-        <section class="study-status" id="studyStatus" aria-live="polite">
-            <span class="study-spinner" aria-hidden="true"></span>
-            <span>Loading your library…</span>
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2 class="section-heading blur-fade" style="--delay: 3">About</h2>
+            <p class="about-text blur-fade" style="--delay: 4">I'm a passionate developer focused on creating useful tools and beautiful interfaces. I specialize in browser extensions, loading animations, and cloud computing guides. My work combines technical expertise with creative design to deliver polished, user-friendly solutions. Always exploring new technologies and sharing knowledge with the community.</p>
         </section>
 
-        <section class="study-results" id="studyResults" aria-label="Study material"></section>
-        <p class="study-count" id="studyCount" aria-live="polite"></p>
-        <aside class="study-recents" id="studyRecents" hidden></aside>
-        <p class="study-hint">Tip: add a <code>banner.png</code>, <code>banner.jpg</code>, or <code>banner.svg</code> inside a Drive folder to give it a cover.</p>
+        <!-- Skills Section -->
+        <section id="skills" class="section">
+            <h2 class="section-heading blur-fade" style="--delay: 5">Skills</h2>
+            <div class="skills-grid blur-fade" style="--delay: 6">
+                <span class="skill-badge">JavaScript</span>
+                <span class="skill-badge">HTML/CSS</span>
+                <span class="skill-badge">Chrome Extensions</span>
+                <span class="skill-badge">Browser APIs</span>
+                <span class="skill-badge">Azure</span>
+                <span class="skill-badge">Cloud Computing</span>
+                <span class="skill-badge">UI/UX Design</span>
+                <span class="skill-badge">CSS Animations</span>
+                <span class="skill-badge">AI Integration</span>
+                <span class="skill-badge">Git</span>
+            </div>
+        </section>
+
+       <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div class="projects-header blur-fade" style="--delay: 7">
+                <div class="projects-badge">My Projects</div>
+                <h2 class="projects-title">Check out my latest work</h2>
+                <p class="projects-description">I've worked on a variety of projects, from browser extensions to loading animations. Here are some of my favorites.</p>
+            </div>
+            <div class="projects-grid">
+              
+
+                <!-- Project 1: Alt+D -->
+                <article class="project-card blur-fade" style="--delay: 8">
+                    <div class="project-media">
+                        <video src="https://res.cloudinary.com/dv3cp6bda/video/upload/v1764668664/Screen_Recording_2025-12-02_150533_jh1z32.mp4" autoplay loop muted playsinline></video>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Alt+D</h3>
+                        <time class="project-date">2025</time>
+                        <p class="project-description">AI-powered Chrome extension for instant text improvement. Fix grammar, vocabulary, and style with a single shortcut. 15+ tone presets, privacy-first.</p>
+                        <div class="project-tags">
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Chrome Extension</span>
+                            <span class="tag">AI</span>
+                            <span class="tag">Groq</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/melancholic-ksm/altd" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                Source
+                            </a>
+                                                        <a href="https://melancholic-ksm.github.io/altd" target="_blank" rel="noopener noreferrer" class="project-link">
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe size-3"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                                Website
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: IGTool -->
+                <article class="project-card blur-fade" style="--delay: 9">
+                    <div class="project-media">
+                        <video src="https://res.cloudinary.com/dv3cp6bda/video/upload/v1764668570/Screen_Recording_2025-12-02_144935_dmqukm.mp4" autoplay loop muted playsinline></video>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">IGTool</h3>
+                        <time class="project-date">2025</time>
+                        <p class="project-description">Enhanced Instagram video controls extension. Adds volume controls, picture-in-picture mode, and playback controls to Instagram videos.</p>
+                        <div class="project-tags">
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Browser Extension</span>
+                            <span class="tag">Instagram</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/melancholic-ksm/igtool" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                Source
+                            </a>
+                                                        <a href="https://melancholic-ksm.github.io/igtool" target="_blank" rel="noopener noreferrer" class="project-link">
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe size-3"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                                Website
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                                                <!-- Project 3: Super Breakout Loading. -->
+                <article class="project-card blur-fade" style="--delay: 10">
+                    <div class="project-media">
+<img 
+  src="https://res.cloudinary.com/dv3cp6bda/image/upload/v1756896420/Recording_2025-09-03_153150_xiiqbg.gif" 
+  alt="Super Breakout Loading demo"  
+  loading="lazy"
+  loop
+>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Super Breakout Loading</h3>
+                        <time class="project-date">2025</time>
+                        <p class="project-description">Cool, sleek, and elegant loading animation inspired by the classic Super Breakout game. Perfect for adding a unique touch to web projects.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">Animation</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/melancholic-ksm/super-breakout-loading-animation." target="_blank" rel="noopener noreferrer" class="project-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                Source
+                            </a>
+                            <a href="https://melancholic-ksm.github.io/super-breakout-loading-animation." target="_blank" rel="noopener noreferrer" class="project-link">
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe size-3"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                                Website
+                            </a>
+                            <a href="https://melancholic-ksm.github.io/super-breakout-loading-animation." target="_blank" rel="noopener noreferrer" class="project-link">
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M3 6.1c-1.1 0-2.3 1.1-2.3 2.2V18H3v-4.5h2.2V18h2.2V8.3c0-1.1-1.1-2.2-2.3-2.2H3zm0 5.1v-3h2.2v3H3z"/>
+        <path d="M11.3 6c-1.2 0-2.3 1.1-2.3 2.2V18h2.2v-4.5h2.2c1.1 0 2.3-1.1 2.3-2.2v-3c0-1.1-1.1-2.2-2.3-2.2h-2.1zm-.1 5.2v-3h2.2v3h-2.2z"/>
+        <path d="M18.5 8.3v7.5h-2.3V18H23v-2.2h-2.2V8.3H23V6.1h-6.8v2.2h2.3z"/>
+        <path d="M3 13.5v-2.3h1.5z"/>
+        <path d="M11.2 13.5v-2.3h1.3z"/>
+        <path d="M18.5 9.8V8.3h2.3z"/>
+    </svg>
+                              </a>
+                        </div>
+                    </div>
+                </article>
+                
+                <!-- Project 4: Azure Guide -->
+                <article class="project-card blur-fade" style="--delay: 11">
+                    <div class="project-media">
+                        <img src="https://brand.github.com/_next/static/media/logo-01.a1916c76.png" alt="Azure Free Tier Guide" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Azure Free Tier Guide</h3>
+                        <time class="project-date">2025</time>
+                        <p class="project-description">Comprehensive guide to maximize Microsoft Azure's free tier. Includes 3 budget plans with VMs, static IPs, and storage optimization strategies.</p>
+
+                            <div class="project-tags">
+                            <span class="tag">Azure</span>
+                            <span class="tag">Cloud</span>
+                            <span class="tag">Guide</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/melancholic-ksm/Azure-12Months-Free-Tier-Best-Usecase" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                Source
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 5: Login Illustrations -->
+                <article class="project-card blur-fade" style="--delay: 12">
+                    <div class="project-media">
+                        <video src="https://res.cloudinary.com/dv3cp6bda/video/upload/v1764669561/Screen_Recording_2025-12-02_152829_djbill.mp4" autoplay loop muted playsinline></video>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Login Illustrations</h3>
+                        <time class="project-date">2025</time>
+                        <p class="project-description">Beautiful illustration images for split login pages. Perfect for light backgrounds with shadow effects. Includes dynamic image rotation based on date.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">Design</span>
+                            <span class="tag">UI/UX</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/melancholic-ksm/cool-login-page-illustration-images" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                Source
+                            </a>
+                                                        <a href="https://melancholic-ksm.github.io/login-illustrations" target="_blank" rel="noopener noreferrer" class="project-link">
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe size-3"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                                Website
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 6: AZ-Plan-detailed -->
+                <article class="project-card blur-fade" style="--delay: 13">
+                    <div class="project-media">
+                        <img src="https://brand.github.com/_next/static/media/logo-01.a1916c76.png" alt="AZ-Plan-detailed" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">AZ-Plan-detailed</h3>
+                        <time class="project-date">2026</time>
+                        <p class="project-description">AZ-Plan-detailed-- Nginx, PHP, fail2ban, CF/LetsEncrypt Certificate, Github CiCd, lsync Setup for ready to use webserver setup with optional github maintained web repo sync to server.</p>
+                        <div class="project-tags">
+                            <span class="tag">Shell Script</span>
+                            <span class="tag">Docs</span>
+                            <span class="tag">Setup</span>
+                            <span class="tag">executable scripts</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/melancholic-ksm/AZ-Plan-detailed" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                Source
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="contact-content blur-fade" style="--delay: 14">
+                <div class="contact-badge">Contact</div>
+                <h2 class="contact-title">Get in Touch</h2>
+                <p class="contact-description">Want to collaborate or have a question? Feel free to reach out via GitHub. I'm always open to discussing new projects and ideas.</p>
+            </div>
+        </section>
     </main>
 
-    <dialog class="study-preview-dialog" id="previewDialog" aria-labelledby="previewTitle">
-        <div class="study-preview-header">
-            <h2 id="previewTitle">Preview</h2>
-            <div class="study-preview-actions">
-                <a class="study-button study-button-secondary" id="previewOpen" target="_blank" rel="noopener noreferrer">Open in new tab</a>
-                <a class="study-button study-button-primary" id="previewDownload" target="_blank" rel="noopener noreferrer">↓ Download</a>
-                <button class="study-close-button" id="previewClose" type="button" aria-label="Close preview">×</button>
-            </div>
-        </div>
-        <div class="study-preview-body" id="previewBody"></div>
-    </dialog>
-
+    <!-- Dock Navigation -->
     <nav class="dock" aria-label="Main navigation">
         <div class="dock-container">
-            <a href="/" class="dock-item" aria-label="Home">
+            <a href="#hero" class="dock-item" aria-label="Home">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
             </a>
+            <a href="/studymaterial/" class="dock-item" aria-label="Study material">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path><path d="M8 7h8M8 11h6"></path></svg>
+            </a>
+            <div class="dock-separator"></div>
+                        <a href="https://melancholic-ksm.github.io/projects" target="_blank" rel="noopener noreferrer" class="dock-item" aria-label="Projects">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22v-8.306c0-1.565 0-2.348.215-3.086.214-.739.63-1.39 1.465-2.693l2.656-4.15C11.088 2.587 11.465 2 12 2s.912.588 1.664 1.764l2.656 4.151c.834 1.303 1.25 1.954 1.465 2.693.215.738.215 1.52.215 3.086V22"/><path d="M7 11c.632.323 1.489.973 2.28 1 1.019.032 1.707-.863 2.72-.863s1.701.895 2.72.862c.791-.026 1.649-.676 2.28-.999m-5 1v10M10 5h4"/></svg>
+            </a>
+            <a href="https://melancholic-ksm.github.io/timeline" target="_blank" rel="noopener noreferrer" class="dock-item" aria-label="Timeline">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a2 2 0 1 0 0-4 2 2 0 0 0 0 4m0-20a5.5 5.5 0 0 0-1.5 10.793L12 15l1.5-2.207A5.5 5.5 0 0 0 12 2"/><path d="M12 5v2.5l1.5 1M14 20h7m-11 0H3"/></svg>
+            </a>
+            <div class="dock-separator"></div>
+            <a href="https://github.com/melancholic-ksm" target="_blank" rel="noopener noreferrer" class="dock-item" aria-label="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="mailto:harsh4personalwork@gmail.com" target="_blank" rel="noopener noreferrer" class="dock-item" aria-label="Mail">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail size-4"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            </a>
+            <a href="https://x.com/HarshKaurav02" target="_blank" rel="noopener noreferrer" class="dock-item" aria-label="Twitter">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 18.5C3.765 19.521 5.814 20 8 20c6.48 0 11.762-5.137 11.992-11.562L22 4.5l-3.354.5A4 4 0 0 0 16 4c-2.572 0-4.5 2.517-3.88 4.98-3.552.23-6.771-1.959-8.633-4.875-1.236 4.197-.09 9.251 3.013 12.366 0 1.176-3 1.878-4.5 2.029Z"/></svg>
+            </a>
+            <a href="https://www.chess.com/member/harsh_k7" target="_blank" rel="noopener noreferrer" class="dock-item" aria-label="Chess.com">
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 48 48">
+<path fill="#689f38" d="M28.001,19h-8.002c0,16.944-10,9.713-10,23c0,0,0.546,2,14.001,2c13.455,0,14.001-2,14.001-2 C38.001,28.713,28.001,35.944,28.001,19z"></path><path fill="#33691e" d="M28.001,19h-8.002c0,1.127-0.047,2.141-0.13,3.067c1.869,0.18,5.76,0.63,5.76,3.765 C25.629,28.534,23.891,37.51,19,38c-4.461,0.447-8.273-1.094-8.273-1.094C10.272,38.18,9.999,39.81,9.999,42c0,0,0.546,2,14.001,2 c13.455,0,14.001-2,14.001-2C38.001,28.713,28.001,35.944,28.001,19z"></path><path fill="#689f38" d="M26.02,14H24h-2.02c-1.986,1.334-3.972,2.668-5.957,4.001c0.03,0.428,0.113,0.997,0.332,1.634 c0.197,0.573,0.446,1.032,0.663,1.371l6.984-0.01l6.981,0.01c0.217-0.339,0.466-0.798,0.663-1.371 c0.219-0.637,0.302-1.206,0.332-1.634C29.992,16.668,28.006,15.334,26.02,14z"></path><path fill="#33691e" d="M26,20.999l1.084,0.483l0.976-0.48l2.922,0.004c0.217-0.339,0.466-0.798,0.663-1.371 c0.219-0.637,0.302-1.206,0.332-1.634c-1.986-1.334-3.972-2.668-5.957-4.001H24l3,4L26,20.999z"></path><circle cx="24" cy="10" r="7" fill="#689f38"></circle><path fill="#33691e" d="M27.884,4.178c0.743,1.112,1.178,2.447,1.178,3.884c0,3.016-1.907,5.586-4.581,6.571l1.544,2.07 c0.435-0.131,1.04,0.059,1.434-0.15c0.361-0.191,0.515-0.775,0.835-1.024C29.94,14.249,31,12.248,31,10 C31,7.571,29.762,5.433,27.884,4.178z"></path><path fill="#9ccc65" d="M24.683,4.727c0.372,0.973-0.526,2.556-2.006,3.536c-1.48,0.979-2.982,0.984-3.354,0.011 s0.526-2.556,2.006-3.536S24.31,3.753,24.683,4.727z"></path>
+</svg>
+            </a>
+                <div class="dock-separator"></div>
             <button type="button" class="dock-item theme-toggle" id="themeToggle" aria-label="Toggle theme">
                 <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
                 <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
@@ -70,8 +375,7 @@
         </div>
     </nav>
 
-    <script src="/script.js"></script>
-    <script src="/studymaterial/config.js"></script>
-    <script src="/drive-study-material.js"></script>
+    <!-- JavaScript -->
+    <script src="script.js"></script>
 </body>
 </html>
