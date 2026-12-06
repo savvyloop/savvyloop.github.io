@@ -254,6 +254,10 @@
     font-size: 3.5rem;
 }
 
+.study-card-emoji-banner {
+    font-size: clamp(4rem, 12vw, 6rem);
+}
+
 .study-card-type {
     position: absolute;
     right: 0.65rem;
