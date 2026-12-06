@@ -4,7 +4,7 @@
     const CONFIG = window.STUDY_MATERIAL_CONFIG || {};
     const DRIVE_API = 'https://www.googleapis.com/drive/v3/files';
     const FOLDER_MIME = 'application/vnd.google-apps.folder';
-    const IMAGE_MIMES = new Set(['image/avif', 'image/gif', 'image/jpeg', 'image/png', 'image/svg+xml', 'image/webp']);
+    const IMAGE_MIMES = new Set(['image/avif', 'image/bmp', 'image/gif', 'image/jpeg', 'image/png', 'image/svg+xml', 'image/tiff', 'image/webp']);
     const PDF_MIME = 'application/pdf';
     const WORKSPACE_MIMES = {
         'application/vnd.google-apps.document': 'Document',
@@ -126,6 +126,10 @@
 
     function isWorkspaceFile(file) {
         return Object.hasOwn(WORKSPACE_MIMES, file.mimeType);
+    }
+
+    function isBannerFile(file) {
+        return /^banner\./i.test(file.name);
     }
 
     function showStatus(message, kind) {
@@ -253,27 +257,74 @@
         fallback.hidden = true;
     }
 
-    function findCover(children, folderName) {
+    function findImageCover(children, folderName) {
         const images = children.filter(file => IMAGE_MIMES.has(file.mimeType));
-        return images.find(file => /^banner\.(png|jpe?g|svg|webp|avif)$/i.test(file.name))
+        return images.find(file => /^banner\./i.test(file.name))
             || images.find(file => /^(cover|thumbnail|thumb|poster)\./i.test(file.name))
             || images.find(file => file.name.toLowerCase().includes(folderName.toLowerCase()))
             || null;
     }
 
+    async function readBannerEmoji(file) {
+        const url = new URL(`${DRIVE_API}/${encodeURIComponent(file.id)}`);
+        url.searchParams.set('alt', 'media');
+        url.searchParams.set('key', CONFIG.apiKey);
+
+        const response = await fetch(url);
+        if (!response.ok) return '';
+
+        const text = (await response.text()).trim();
+        if (!text) return '';
+
+        if (typeof Intl.Segmenter === 'function') {
+            const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+            for (const { segment } of segmenter.segment(text)) {
+                if (/[\p{Extended_Pictographic}\p{Regional_Indicator}\u20E3]/u.test(segment)) {
+                    return segment;
+                }
+            }
+            return '';
+        }
+
+        return text.match(/(?:\p{Regional_Indicator}{2}|\d\uFE0F?\u20E3|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?)*)/u)?.[0] || '';
+    }
+
+    function applyFolderCover(folder, cover, fallback, banner) {
+        if (!banner || !cover.isConnected) return;
+        if (banner.type === 'emoji') {
+            fallback.textContent = banner.value;
+            fallback.classList.add('study-card-emoji-banner');
+            fallback.hidden = false;
+        } else {
+            setCardCover(cover, fallback, getThumbnailUrl(banner.file), folder.name);
+        }
+    }
+
     async function loadFolderCover(folder, cover, fallback) {
         if (coverCache.has(folder.id)) {
             const cached = coverCache.get(folder.id);
-            if (cached) setCardCover(cover, fallback, getThumbnailUrl(cached), folder.name);
+            applyFolderCover(folder, cover, fallback, cached);
             return;
         }
         if (pendingCovers.has(folder.id) || !CONFIG.apiKey) return;
         pendingCovers.add(folder.id);
         try {
             const children = await listFolder(folder.id);
-            const banner = findCover(children, folder.name);
+            const emojiBanner = children.find(file => file.name.toLowerCase() === 'banner.txt');
+            if (emojiBanner) {
+                const emoji = await readBannerEmoji(emojiBanner);
+                if (emoji) {
+                    const banner = { type: 'emoji', value: emoji };
+                    coverCache.set(folder.id, banner);
+                    applyFolderCover(folder, cover, fallback, banner);
+                    return;
+                }
+            }
+
+            const imageBanner = findImageCover(children, folder.name);
+            const banner = imageBanner ? { type: 'image', file: imageBanner } : null;
             coverCache.set(folder.id, banner);
-            if (banner && cover.isConnected) setCardCover(cover, fallback, getThumbnailUrl(banner), folder.name);
+            applyFolderCover(folder, cover, fallback, banner);
         } catch {
             coverCache.set(folder.id, null);
         } finally {
@@ -447,9 +498,9 @@
         const contents = getDirectoryContents();
         const query = elements.search.value.trim().toLowerCase();
         let folders = showFavorites ? [] : contents.folders;
-        let visibleFiles = showFavorites
+        let visibleFiles = (showFavorites
             ? favorites.map(file => ({ ...file }))
-            : contents.files;
+            : contents.files).filter(file => !isBannerFile(file));
 
         if (query) {
             folders = folders.filter(folder => folder.name.toLowerCase().includes(query));
@@ -558,7 +609,7 @@
         try {
             const folderFiles = await listFolder(getCurrentFolderId());
             if (requestId !== loadRequest) return;
-            files = folderFiles;
+            files = folderFiles.filter(file => !isBannerFile(file));
             hideStatus();
             render();
         } catch (error) {
