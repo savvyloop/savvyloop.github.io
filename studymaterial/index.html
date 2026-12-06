@@ -15,7 +15,7 @@
 <body class="study-page">
     <main class="study-container">
         <header class="study-header">
-            <a class="study-home-link" href="/" aria-label="Back to home">← Home</a>
+            <a class="study-home-link" id="studyBackLink" href="/" aria-label="Back to home">← Home</a>
             <div class="study-heading">
                 <span class="study-eyebrow">YOUR LEARNING LIBRARY</span>
                 <h1>Study material <span aria-hidden="true">📚</span></h1>
@@ -30,7 +30,6 @@
                 <kbd>/</kbd>
             </label>
             <button class="study-button study-button-secondary" id="favoritesToggle" type="button" aria-pressed="false">☆ Favorites</button>
-            <button class="study-button study-button-secondary" id="surpriseButton" type="button">🎲 Surprise me</button>
             <button class="study-button study-button-secondary" id="refreshButton" type="button" aria-label="Refresh study material">↻ Refresh</button>
         </section>
 
@@ -44,7 +43,7 @@
         <section class="study-results" id="studyResults" aria-label="Study material"></section>
         <p class="study-count" id="studyCount" aria-live="polite"></p>
         <aside class="study-recents" id="studyRecents" hidden></aside>
-        <p class="study-hint">Tip: add a <code>banner.png</code>, <code>banner.jpg</code>, or <code>banner.svg</code> to a folder to give it a cover.</p>
+        <p class="study-hint">Tip: add a <code>banner.png</code>, <code>banner.jpg</code>, or <code>banner.svg</code> inside a Drive folder to give it a cover.</p>
     </main>
 
     <dialog class="study-preview-dialog" id="previewDialog" aria-labelledby="previewTitle">
@@ -52,11 +51,10 @@
             <h2 id="previewTitle">Preview</h2>
             <div class="study-preview-actions">
                 <a class="study-button study-button-secondary" id="previewOpen" target="_blank" rel="noopener noreferrer">Open in new tab</a>
-                <button class="study-button study-button-primary" id="previewDownload" type="button">↓ Download</button>
+                <a class="study-button study-button-primary" id="previewDownload" target="_blank" rel="noopener noreferrer">↓ Download</a>
                 <button class="study-close-button" id="previewClose" type="button" aria-label="Close preview">×</button>
             </div>
         </div>
-        <p class="study-download-feedback" id="previewDownloadFeedback" role="status" aria-live="polite" hidden></p>
         <div class="study-preview-body" id="previewBody"></div>
     </dialog>
 
@@ -73,6 +71,7 @@
     </nav>
 
     <script src="/script.js"></script>
-    <script src="/study-material.js"></script>
+    <script src="/studymaterial/config.js"></script>
+    <script src="/drive-study-material.js"></script>
 </body>
 </html>
